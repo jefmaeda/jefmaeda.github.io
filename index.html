@@ -100,11 +100,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(4,7,13,.88);backdrop-fil
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
 
-/* barra de progresso "bateria" no topo */
-.scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:200;pointer-events:none;background:rgba(5,150,255,.12)}
-.scroll-progress-fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--deep));box-shadow:0 0 12px rgba(56,198,255,.8);transition:box-shadow .3s ease}
-.scroll-progress.complete .scroll-progress-fill{box-shadow:0 0 20px rgba(56,198,255,1),0 0 6px #fff}
-
 /* widget bateria com porcentagem (aparece ao rolar) */
 .battery-widget{position:fixed;top:74px;right:14px;z-index:190;display:flex;align-items:center;gap:7px;background:rgba(4,7,13,.85);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px 8px 12px;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease}
 .battery-widget.show{opacity:1;transform:none}
@@ -212,8 +207,6 @@ footer a{color:var(--cyan);font-weight:700}
 </style>
 </head>
 <body>
-
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><div class="scroll-progress-fill" id="progressFill"></div></div>
 
 <div class="battery-widget" id="batteryWidget" aria-hidden="true">
   <span class="battery-bolt" id="batteryBolt">⚡</span>
@@ -476,21 +469,17 @@ if (marquee) {
 
 // barra de progresso "bateria": enche conforme a rolagem
 (function () {
-  const bar = document.getElementById('scrollProgress');
-  const fill = document.getElementById('progressFill');
   const widget = document.getElementById('batteryWidget');
   const batteryFill = document.getElementById('batteryFill');
   const batteryPct = document.getElementById('batteryPct');
   const batteryBolt = document.getElementById('batteryBolt');
-  if (!bar || !fill) return;
+  if (!widget || !batteryFill || !batteryPct) return;
   let ticking = false;
   function update() {
     ticking = false;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    fill.style.transform = 'scaleX(' + p + ')';
-    bar.classList.toggle('complete', p >= 0.999);
-    if (widget && batteryFill && batteryPct) {
+    {
       const pct = Math.round(p * 100);
       widget.classList.toggle('show', window.scrollY > 40);
       batteryFill.style.transform = 'scaleX(' + p + ')';
