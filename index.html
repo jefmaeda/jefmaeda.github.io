@@ -100,10 +100,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(4,7,13,.88);backdrop-fil
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
 
+/* barra de progresso "bateria" no topo */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:200;pointer-events:none;background:rgba(5,150,255,.12)}
+.scroll-progress-fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--deep));box-shadow:0 0 12px rgba(56,198,255,.8);transition:box-shadow .3s ease}
+.scroll-progress.complete .scroll-progress-fill{box-shadow:0 0 20px rgba(56,198,255,1),0 0 6px #fff}
+
 /* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:14px 0;white-space:nowrap}
-.marquee .track{display:inline-block;animation:scroll 22s linear infinite;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--muted)}
-.marquee span{margin:0 18px}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:14px 0;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.marquee .track{display:inline-block;animation:scroll 20s linear infinite;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--muted);will-change:transform}
+.marquee:hover .track,.marquee.paused .track{animation-play-state:paused}
+.marquee span{margin:0 16px}
 .marquee i{color:var(--blue);font-style:normal}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
@@ -197,6 +203,8 @@ footer a{color:var(--cyan);font-weight:700}
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><div class="scroll-progress-fill" id="progressFill"></div></div>
+
 <header>
   <div class="wrap hbar">
     <a class="logo" href="#top">
@@ -272,7 +280,7 @@ footer a{color:var(--cyan);font-weight:700}
 
   <div class="marquee" aria-hidden="true">
     <div class="track" id="marqueeTrack">
-      <span>Tela</span><i>✦</i><span>Bateria</span><i>✦</i><span>Conector de carga</span><i>✦</i><span>Botões</span><i>✦</i><span>Câmera</span><i>✦</i><span>Tampa traseira</span><i>✦</i><span>Android</span><i>✦</i><span>iPhone</span><i>✦</i>
+      <span>📱 Tela</span><i>✦</i><span>🔋 Bateria</span><i>✦</i><span>🔌 Conector de carga</span><i>✦</i><span>🔘 Botões</span><i>✦</i><span>📷 Câmera</span><i>✦</i><span>🛠️ Tampa traseira</span><i>✦</i><span>🤖 Android</span><i>✦</i><span>🍎 iPhone</span><i>✦</i>
     </div>
   </div>
 
@@ -440,6 +448,36 @@ footer a{color:var(--cyan);font-weight:700}
 // duplica o marquee para loop contínuo
 const track = document.getElementById('marqueeTrack');
 track.innerHTML += track.innerHTML;
+
+// faixa rolante: pausa enquanto segura o dedo (no PC, o hover já pausa)
+const marquee = document.querySelector('.marquee');
+if (marquee) {
+  const pause = () => marquee.classList.add('paused');
+  const resume = () => marquee.classList.remove('paused');
+  marquee.addEventListener('pointerdown', pause);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => marquee.addEventListener(ev, resume));
+}
+
+// barra de progresso "bateria": enche conforme a rolagem
+(function () {
+  const bar = document.getElementById('scrollProgress');
+  const fill = document.getElementById('progressFill');
+  if (!bar || !fill) return;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.transform = 'scaleX(' + p + ')';
+    bar.classList.toggle('complete', p >= 0.999);
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
 
 // ano automático
 document.getElementById('year').textContent = new Date().getFullYear();
