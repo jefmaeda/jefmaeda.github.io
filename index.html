@@ -122,7 +122,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(4,7,13,.88);backdrop-fil
 .art{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:linear-gradient(160deg,#0a2a52,#04070d);background-size:200% 200%;background-repeat:no-repeat;display:grid;place-items:end center;padding:18px}
 .art.p1{background-position:0 0}.art.p2{background-position:100% 0}.art.p3{background-position:0 100%}.art.p4{background-position:100% 100%}
 .art span{background:rgba(4,7,13,.82);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.85rem}
-.art.wide{grid-column:1/-1;aspect-ratio:auto;min-height:260px;background-size:cover;background-position:center}
+.wide-art{max-width:580px;margin:16px auto 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#04070d}
+.wide-art img{width:100%;height:auto;display:block}
 
 /* price */
 .price-sec{background:radial-gradient(600px 320px at 50% 0%,rgba(5,150,255,.2),transparent 70%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -237,7 +238,7 @@ footer a{color:var(--cyan);font-weight:700}
         </div>
         <div class="price-chip">
           <span class="v">¥4.000</span>
-          <span class="t">mão de obra<br>+ valor da peça</span>
+          <span class="t">+ peça</span>
         </div>
       </div>
 
@@ -306,10 +307,12 @@ footer a{color:var(--cyan);font-weight:700}
       <p class="sub">Não precisa trocar de celular. Consulte a disponibilidade da peça para o seu aparelho.</p>
       <div class="artgrid">
         <div class="art p1" style="background-image:url('img/painel.jpg')"><span>🔍 Consulte seu modelo</span></div>
-        <div class="art p2" style="background-image:url('img/painel.jpg')"><span>💴 ¥4.000 + valor da peça</span></div>
+        <div class="art p2" style="background-image:url('img/painel.jpg')"><span>💴 ¥4.000 + peça</span></div>
         <div class="art p3" style="background-image:url('img/painel.jpg')"><span>📲 Diversos modelos</span></div>
         <div class="art p4" style="background-image:url('img/painel.jpg')"><span>💬 Fale conosco!</span></div>
-        <div class="art wide" style="background-image:url('img/trincou.jpg');background-position:center 30%"><span>💥 Trincou a tela? Não precisa trocar de celular!</span></div>
+      </div>
+      <div class="wide-art">
+        <img src="img/trincou.jpg" alt="Trincou a tela? Não precisa trocar de celular! Consulte nosso serviço de troca de tela." onerror="this.closest('.wide-art').remove()">
       </div>
     </div>
   </section>
