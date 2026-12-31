@@ -272,8 +272,8 @@ footer a{color:var(--cyan);font-weight:700}
               </g>
             </svg>
             <div class="screen-content">
-              <div class="time">10:24</div>
-              <div class="date">sexta-feira, 30 de dezembro</div>
+              <div class="time" id="phoneTime">10:24</div>
+              <div class="date" id="phoneDate">sexta-feira, 30 de dezembro</div>
               <span class="status broken" id="phoneStatus" aria-live="polite">⚠️ Tela quebrada</span>
             </div>
             <span class="sparkle s1">✨</span><span class="sparkle s2">✨</span><span class="sparkle s3">⭐</span><span class="sparkle s4">✨</span>
@@ -498,6 +498,26 @@ if (marquee) {
 
 // ano automático
 document.getElementById('year').textContent = new Date().getFullYear();
+function updatePhoneClock() {
+  const agora = new Date();
+
+  const hora = agora.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+
+  const data = agora.toLocaleDateString('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long'
+  });
+
+  document.getElementById('phoneTime').textContent = hora;
+  document.getElementById('phoneDate').textContent = data;
+}
+
+updatePhoneClock();
+setInterval(updatePhoneClock, 1000)
 
 // botões de exemplo preenchem o campo modelo
 document.querySelectorAll('[data-modelo]').forEach(btn => {
