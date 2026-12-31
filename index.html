@@ -187,15 +187,16 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer a{color:var(--cyan);font-weight:700}
 
-/* ===== lateral: fone que desce e pluga no iPhone (só tela grande) ===== */
-.side-stage{position:fixed;left:14px;top:50%;width:112px;height:480px;margin-top:-240px;z-index:5;display:none;pointer-events:none;--p:0;--travel:190px}
+/* ===== lateral: fone parado no topo e o fio estica até o iPhone (só tela grande) ===== */
+.side-stage{position:fixed;left:14px;top:50%;width:112px;height:480px;margin-top:-240px;z-index:5;display:none;pointer-events:none;--p:0;--travel:207px}
 @media(min-width:1300px){.side-stage{display:block}}
 
-.side-cord{position:absolute;left:50%;top:6px;width:3px;height:calc(20px + var(--p) * var(--travel));margin-left:-1.5px;z-index:0;border-radius:3px;background:linear-gradient(180deg,rgba(56,198,255,.15),var(--cyan) 30%,var(--blue));box-shadow:0 0 10px rgba(56,198,255,.35)}
-.side-cord::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--card);border:2px solid var(--cyan);box-shadow:0 0 10px rgba(56,198,255,.5)}
+.side-cord{position:absolute;left:50%;top:62px;width:4px;height:calc(16px + var(--p) * var(--travel));margin-left:-2px;z-index:0;border-radius:4px;background:linear-gradient(180deg,var(--cyan),var(--blue));box-shadow:0 0 10px rgba(56,198,255,.4)}
+.side-plug{position:absolute;left:50%;bottom:-18px;width:13px;height:20px;margin-left:-6.5px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#8fb8e0,#ffffff 45%,#8fb8e0);box-shadow:0 0 10px rgba(56,198,255,.35)}
+.side-plug::after{content:"";position:absolute;left:50%;bottom:-9px;width:7px;height:10px;margin-left:-3.5px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#8ea9c9,#dbe9ff)}
 
-.side-ear{position:absolute;left:50%;top:10px;width:70px;height:112px;margin-left:-35px;z-index:1;transform:translateY(calc(var(--p) * var(--travel)));filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
-.side-ear svg{display:block;width:70px;height:112px}
+.side-ear{position:absolute;left:50%;top:2px;width:104px;height:69px;margin-left:-52px;z-index:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.side-ear svg{display:block;width:104px;height:69px}
 
 .side-phone{position:absolute;left:50%;bottom:4px;width:86px;height:172px;margin-left:-43px;z-index:2}
 .side-phone svg{display:block;width:86px;height:172px}
@@ -253,23 +254,28 @@ footer a{color:var(--cyan);font-weight:700}
 </div>
 
 <aside class="side-stage" id="sideStage" aria-hidden="true">
-  <div class="side-cord"></div>
+  <div class="side-cord"><i class="side-plug"></i></div>
   <div class="side-ear" id="sideEar">
-    <svg viewBox="0 0 70 112" aria-hidden="true">
+    <svg viewBox="0 0 120 80" aria-hidden="true">
       <defs>
         <linearGradient id="spBud" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfe6ff"/><stop offset="1" stop-color="#7fb2e6"/>
-        </linearGradient>
-        <linearGradient id="spStem" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#8fb8e0"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#7aa6d6"/>
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d6e9ff"/><stop offset="1" stop-color="#7fb0e2"/>
         </linearGradient>
       </defs>
-      <rect x="11" y="4" width="48" height="60" rx="24" fill="url(#spBud)" stroke="rgba(255,255,255,.65)" stroke-width="1"/>
-      <ellipse cx="27" cy="22" rx="10" ry="7" fill="#fff" opacity=".7"/>
-      <circle cx="35" cy="42" r="12" fill="#0a1626" stroke="#38c6ff" stroke-opacity=".55" stroke-width="2"/>
-      <circle cx="35" cy="42" r="5" fill="none" stroke="#38c6ff" stroke-opacity=".7" stroke-width="1.6"/>
-      <rect x="27" y="54" width="16" height="52" rx="8" fill="url(#spStem)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
-      <rect x="31" y="96" width="8" height="14" rx="3" fill="#dbe9ff"/>
+      <!-- fone esquerdo -->
+      <ellipse cx="22" cy="22" rx="16" ry="14" fill="url(#spBud)" stroke="rgba(255,255,255,.6)"/>
+      <ellipse cx="11" cy="27" rx="7" ry="6" fill="#0a1626" stroke="#38c6ff" stroke-opacity=".55" stroke-width="1.2"/>
+      <ellipse cx="24" cy="15" rx="7" ry="4" fill="#fff" opacity=".7"/>
+      <rect x="28" y="28" width="8" height="24" rx="4" fill="url(#spBud)" stroke="rgba(255,255,255,.5)"/>
+      <!-- fone direito -->
+      <ellipse cx="98" cy="22" rx="16" ry="14" fill="url(#spBud)" stroke="rgba(255,255,255,.6)"/>
+      <ellipse cx="109" cy="27" rx="7" ry="6" fill="#0a1626" stroke="#38c6ff" stroke-opacity=".55" stroke-width="1.2"/>
+      <ellipse cx="96" cy="15" rx="7" ry="4" fill="#fff" opacity=".7"/>
+      <rect x="84" y="28" width="8" height="24" rx="4" fill="url(#spBud)" stroke="rgba(255,255,255,.5)"/>
+      <!-- fios em Y -->
+      <path d="M32 52 C32 64 54 62 60 70" fill="none" stroke="#bfe0ff" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M88 52 C88 64 66 62 60 70" fill="none" stroke="#bfe0ff" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="60" cy="70" r="3" fill="#38c6ff"/>
     </svg>
   </div>
   <div class="side-phone">
