@@ -187,6 +187,38 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer a{color:var(--cyan);font-weight:700}
 
+/* ===== lateral: fone que desce e pluga no iPhone (só tela grande) ===== */
+.side-stage{position:fixed;left:14px;top:50%;width:112px;height:480px;margin-top:-240px;z-index:5;display:none;pointer-events:none;--p:0;--travel:190px}
+@media(min-width:1300px){.side-stage{display:block}}
+
+.side-cord{position:absolute;left:50%;top:6px;width:3px;height:calc(20px + var(--p) * var(--travel));margin-left:-1.5px;z-index:0;border-radius:3px;background:linear-gradient(180deg,rgba(56,198,255,.15),var(--cyan) 30%,var(--blue));box-shadow:0 0 10px rgba(56,198,255,.35)}
+.side-cord::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--card);border:2px solid var(--cyan);box-shadow:0 0 10px rgba(56,198,255,.5)}
+
+.side-ear{position:absolute;left:50%;top:10px;width:70px;height:112px;margin-left:-35px;z-index:1;transform:translateY(calc(var(--p) * var(--travel)));filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.side-ear svg{display:block;width:70px;height:112px}
+
+.side-phone{position:absolute;left:50%;bottom:4px;width:86px;height:172px;margin-left:-43px;z-index:2}
+.side-phone svg{display:block;width:86px;height:172px}
+.side-phone .sp-lit{opacity:0;transition:opacity .6s ease}
+.side-stage.plugged .sp-lit{opacity:1}
+.side-phone::after{content:"";position:absolute;inset:-24px -34px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(56,198,255,.45),transparent 72%);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.side-stage.plugged .side-phone::after{opacity:1}
+
+.sp-note{position:absolute;font-size:1.1rem;font-weight:700;color:var(--cyan);opacity:0;text-shadow:0 0 12px rgba(56,198,255,.85);pointer-events:none}
+.sp-note.n1{right:-20px;top:34px}
+.sp-note.n2{right:-28px;top:68px;font-size:.95rem}
+.sp-note.n3{left:-22px;top:54px;font-size:.9rem}
+.side-stage.plugged .sp-note{animation:spFloat 2.2s ease-in-out infinite}
+.side-stage.plugged .sp-note.n2{animation-delay:.4s}
+.side-stage.plugged .sp-note.n3{animation-delay:.8s}
+@keyframes spFloat{0%{opacity:0;transform:translateY(6px) scale(.8)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1.05)}}
+
+/* quem pediu menos animação: fone já plugado, sem movimento */
+@media (prefers-reduced-motion:reduce){
+  .side-phone .sp-lit,.side-phone::after{transition:none}
+  .side-stage.plugged .sp-note{animation:none;opacity:.9}
+}
+
 /* floating whatsapp */
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:100;width:62px;height:62px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 12px 32px rgba(37,211,102,.5);animation:pulse 2.2s infinite}
 .float-wa svg{width:32px;height:32px}
@@ -219,6 +251,53 @@ footer a{color:var(--cyan);font-weight:700}
   <span class="battery"><span class="battery-fill" id="batteryFill" style="display:block"></span></span>
   <span class="battery-pct" id="batteryPct">0%</span>
 </div>
+
+<aside class="side-stage" id="sideStage" aria-hidden="true">
+  <div class="side-cord"></div>
+  <div class="side-ear" id="sideEar">
+    <svg viewBox="0 0 70 112" aria-hidden="true">
+      <defs>
+        <linearGradient id="spBud" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfe6ff"/><stop offset="1" stop-color="#7fb2e6"/>
+        </linearGradient>
+        <linearGradient id="spStem" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8fb8e0"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#7aa6d6"/>
+        </linearGradient>
+      </defs>
+      <rect x="11" y="4" width="48" height="60" rx="24" fill="url(#spBud)" stroke="rgba(255,255,255,.65)" stroke-width="1"/>
+      <ellipse cx="27" cy="22" rx="10" ry="7" fill="#fff" opacity=".7"/>
+      <circle cx="35" cy="42" r="12" fill="#0a1626" stroke="#38c6ff" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="35" cy="42" r="5" fill="none" stroke="#38c6ff" stroke-opacity=".7" stroke-width="1.6"/>
+      <rect x="27" y="54" width="16" height="52" rx="8" fill="url(#spStem)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+      <rect x="31" y="96" width="8" height="14" rx="3" fill="#dbe9ff"/>
+    </svg>
+  </div>
+  <div class="side-phone">
+    <svg viewBox="0 0 86 172" aria-hidden="true">
+      <defs>
+        <linearGradient id="spBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#13284a"/><stop offset=".5" stop-color="#0a1626"/><stop offset="1" stop-color="#1b3a66"/>
+        </linearGradient>
+        <linearGradient id="spScreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#38c6ff"/><stop offset="1" stop-color="#0057ff"/>
+        </linearGradient>
+      </defs>
+      <rect x="1" y="44" width="4" height="22" rx="2" fill="#2a4b78"/>
+      <rect x="81" y="52" width="4" height="30" rx="2" fill="#2a4b78"/>
+      <rect x="4" y="2" width="78" height="168" rx="18" fill="url(#spBody)" stroke="#3a6ea8" stroke-width="1.5"/>
+      <rect x="9" y="5" width="68" height="162" rx="14" fill="#030812"/>
+      <g class="sp-lit">
+        <rect x="9" y="5" width="68" height="162" rx="14" fill="url(#spScreen)"/>
+        <text x="43" y="100" text-anchor="middle" font-size="48" fill="#fff">♪</text>
+      </g>
+      <rect x="29" y="10" width="28" height="7" rx="3.5" fill="#04070d"/>
+      <path d="M14 24 L36 8 L46 8 L16 32 Z" fill="#fff" opacity=".1"/>
+    </svg>
+    <span class="sp-note n1">♪</span>
+    <span class="sp-note n2">♫</span>
+    <span class="sp-note n3">♪</span>
+  </div>
+</aside>
 
 <header>
   <div class="wrap hbar">
@@ -984,8 +1063,24 @@ if (marquee) {
   const batteryFill = document.getElementById('batteryFill');
   const batteryPct = document.getElementById('batteryPct');
   const batteryBolt = document.getElementById('batteryBolt');
+  const stage = document.getElementById('sideStage');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!widget || !batteryFill || !batteryPct) return;
   let ticking = false;
+
+  // lateral esquerda: o fone desce e o fio estica na mesma porcentagem da bateria
+  function updateSide(p) {
+    if (!stage) return;
+    if (reducedMotion) {
+      // sem animação: fone já plugado e tela acesa o tempo todo
+      stage.style.setProperty('--p', '1');
+      stage.classList.add('plugged');
+      return;
+    }
+    stage.style.setProperty('--p', p.toFixed(4));
+    stage.classList.toggle('plugged', p >= 0.985);
+  }
+
   function update() {
     ticking = false;
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -998,6 +1093,7 @@ if (marquee) {
       batteryPct.textContent = pct + '%';
       if (batteryBolt) batteryBolt.textContent = pct >= 100 ? '✅' : '⚡';
     }
+    updateSide(p);
   }
   function onScroll() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
