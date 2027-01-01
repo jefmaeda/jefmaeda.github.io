@@ -91,10 +91,11 @@
   // ---------- textos de compartilhar / copiar ----------
   function textoCompartilhar() {
     // link limpo de propósito: quem receber abre a própria página, sem nome de ninguém
-    return '🍪 Minha frase da sorte de Ano Novo:\n' +
+    return '✨ Toquei o biscoito da sorte e saiu isto:\n' +
       '"' + MENSAGENS[indiceFrase] + '"\n\n' +
-      '🎉 Feliz Ano Novo! Abra seu presente e quebre seu biscoito da sorte 👇\n' +
+      'Agora é a sua vez — abra seu presente de Ano Novo 👇\n' +
       LINK_PUBLICO + '\n\n' +
+      'E depois repassa pra alguém que você ama 💛\n' +
       '— Jeferson Maeda';
   }
 

@@ -67,6 +67,22 @@ Atendimento **com agendamento** 🗓️
 
 ---
 
+## 🎁 Feliz Ano Novo 2027
+
+<div align="center">
+
+<a href="https://jefmaeda.github.io/feliz-ano-novo/">
+  <img src="feliz-ano-novo/img/og.png" width="560" alt="Feliz Ano Novo! Tem um presente pra você">
+</a>
+
+**Presente interativo de Ano Novo:** abra o presente, quebre o biscoito da sorte e descubra sua mensagem — com fogos e confetes. Tem versão personalizada com o nome e um gerador de links para enviar pelo WhatsApp.
+
+➡️ **[Abrir a página](https://jefmaeda.github.io/feliz-ano-novo/)** &nbsp;•&nbsp; **[Como funciona](feliz-ano-novo/README.md)** &nbsp;•&nbsp; **[Gerador de links](https://jefmaeda.github.io/feliz-ano-novo/gerador.html)**
+
+</div>
+
+---
+
 <div align="center">
 
 <img src="img/painel.jpg" width="520" alt="Artes do serviço: calma, tem solução — mão de obra ¥4.000 + valor da tela">
