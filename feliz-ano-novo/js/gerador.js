@@ -1,9 +1,9 @@
-// Gerador de links personalizados (?para=Nome&m=1..5) — página de uso pessoal.
+// Gerador de links personalizados (?para=Nome&m=1..5&lang=pt|en) — página de uso pessoal.
 // A fila de mensagens fica guardada no navegador e roda 1 → 2 → 3 → 4 → 5 → 1…
 (function () {
   'use strict';
 
-  const MENSAGENS = window.MENSAGENS || [];
+  const MENSAGENS = (window.MENSAGENS && window.MENSAGENS.pt) || [];
   const BASE = 'https://jefmaeda.github.io/feliz-ano-novo/';
   const CHAVE_FILA = 'feliz-ano-novo:gerador-proximo';
   const CHAVE_HIST = 'feliz-ano-novo:gerador-historico';
@@ -11,6 +11,7 @@
 
   const nomeInput = document.getElementById('nome');
   const msgSelect = document.getElementById('msg');
+  const idiomaSelect = document.getElementById('idioma');
   const btnGerar = document.getElementById('btnGerar');
   const dicaErro = document.getElementById('dicaErro');
   const resultado = document.getElementById('resultado');
@@ -26,7 +27,7 @@
   const historicoEl = document.getElementById('historico');
   const historicoVazio = document.getElementById('historicoVazio');
 
-  if (!nomeInput || !msgSelect || !btnGerar || !MENSAGENS.length) return;
+  if (!nomeInput || !msgSelect || !idiomaSelect || !btnGerar || !MENSAGENS.length) return;
 
   // ---------- armazenamento local ----------
   function ler(chave) {
@@ -150,7 +151,7 @@
       nome.textContent = item.nome;
       const meta = document.createElement('span');
       meta.className = 'meta';
-      meta.textContent = 'Mensagem ' + item.n + ' de ' + MENSAGENS.length;
+      meta.textContent = 'Mensagem ' + item.n + ' de ' + MENSAGENS.length + rotuloIdioma(item.idioma);
       info.appendChild(nome);
       info.appendChild(meta);
 
@@ -165,6 +166,13 @@
       li.appendChild(btn);
       historicoEl.appendChild(li);
     });
+  }
+
+  // ---------- idioma do link ----------
+  function rotuloIdioma(valor) {
+    if (valor === 'en') return ' • English';
+    if (valor === 'pt') return ' • Português';
+    return '';
   }
 
   // ---------- gerar link ----------
@@ -188,10 +196,14 @@
     }
     if (!(indice >= 0 && indice < MENSAGENS.length)) indice = 0;
 
-    const link = BASE + '?para=' + encodeURIComponent(nome) + '&m=' + (indice + 1);
-    const texto = '🎁 ' + nome + ', tem um presente de Ano Novo esperando por você!\n\nÉ só tocar aqui: ' + link;
+    const idioma = idiomaSelect.value === 'en' ? 'en' : idiomaSelect.value === 'pt' ? 'pt' : 'auto';
+    let link = BASE + '?para=' + encodeURIComponent(nome) + '&m=' + (indice + 1);
+    if (idioma !== 'auto') link += '&lang=' + idioma;
+    const texto = idioma === 'en'
+      ? '🎁 ' + nome + ', there is a New Year gift waiting for you!\n\nJust tap here: ' + link
+      : '🎁 ' + nome + ', tem um presente de Ano Novo esperando por você!\n\nÉ só tocar aqui: ' + link;
 
-    resumo.textContent = 'Para ' + nome + ' • mensagem ' + (indice + 1) + ' de ' + MENSAGENS.length;
+    resumo.textContent = 'Para ' + nome + ' • mensagem ' + (indice + 1) + ' de ' + MENSAGENS.length + rotuloIdioma(idioma);
     linkGerado.value = link;
     msgSugerida.value = texto;
     btnTestar.href = link;
@@ -200,7 +212,7 @@
     void resultado.offsetWidth; // reinicia a animação de entrada
     resultado.classList.add('apareceu');
 
-    historico.unshift({ nome: nome, n: indice + 1, link: link });
+    historico.unshift({ nome: nome, n: indice + 1, idioma: idioma, link: link });
     historico = historico.slice(0, MAX_HIST);
     salvar(CHAVE_HIST, JSON.stringify(historico));
     renderHistorico();

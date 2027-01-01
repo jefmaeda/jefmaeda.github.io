@@ -75,7 +75,7 @@ Atendimento **com agendamento** 🗓️
   <img src="feliz-ano-novo/img/og.png" width="560" alt="Feliz Ano Novo! Tem um presente pra você">
 </a>
 
-**Presente interativo de Ano Novo:** abra o presente, quebre o biscoito da sorte e descubra sua mensagem — com fogos e confetes. Tem versão personalizada com o nome e um gerador de links para enviar pelo WhatsApp.
+**Presente interativo de Ano Novo:** abra o presente, quebre o biscoito da sorte e descubra sua mensagem — com fogos e confetes. Tem versão personalizada com o nome, **botão de idioma 🇧🇷 PT / 🇺🇸 EN** (celular em inglês abre em inglês) e um gerador de links para enviar pelo WhatsApp.
 
 ➡️ **[Abrir a página](https://jefmaeda.github.io/feliz-ano-novo/)** &nbsp;•&nbsp; **[Como funciona](feliz-ano-novo/README.md)** &nbsp;•&nbsp; **[Gerador de links](https://jefmaeda.github.io/feliz-ano-novo/gerador.html)**
 

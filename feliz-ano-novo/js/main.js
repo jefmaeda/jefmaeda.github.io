@@ -1,13 +1,16 @@
-// Feliz Ano Novo 2027 — presente → biscoito da sorte → mensagem
+// Feliz Ano Novo 2027 — presente → biscoito da sorte → mensagem (português e inglês)
+// Idioma: ?lang=pt|en → escolha guardada no aparelho → idioma do navegador
+//         (aparelho em português abre em português; qualquer outro idioma abre em inglês)
 // Link personalizado: ?para=Nome&m=1..5   (m define a mensagem; sem m, sorteia uma vez e guarda no aparelho)
 (function () {
   'use strict';
 
-  const MENSAGENS = window.MENSAGENS || [];
+  const IDIOMAS = window.TEXTOS || {};
+  const MENSAGENS = window.MENSAGENS || {};
   const LINK_PUBLICO = 'https://jefmaeda.github.io/feliz-ano-novo/';
-  const ASSINATURA = 'Feliz Ano Novo! — Jeferson Maeda';
   const CHAVE_FRASE = 'feliz-ano-novo:frase';
   const MAX_NOME = 40;
+  const TOTAL_FRASES = (MENSAGENS.pt && MENSAGENS.pt.length) || 0;
 
   const passoPresente = document.getElementById('passoPresente');
   const passoFesta = document.getElementById('passoFesta');
@@ -24,14 +27,19 @@
   const btnCopiar = document.getElementById('btnCopiar');
   const btnFogos = document.getElementById('btnFogos');
   const estrelas = document.getElementById('estrelas');
+  const botoesIdioma = document.querySelectorAll('.idioma');
 
-  if (!btnPresente || !passoPresente || !passoFesta || !MENSAGENS.length) return;
+  if (!btnPresente || !passoPresente || !passoFesta || !IDIOMAS.pt || !IDIOMAS.en || !TOTAL_FRASES) return;
 
-  // ---------- parâmetros do link (?para=Nome&m=3) ----------
+  // ---------- parâmetros do link (?para=Nome&m=3&lang=en) ----------
   const params = new URLSearchParams(window.location.search);
   const nome = limparNome(params.get('para'));
-  const parametroM = Number(params.get('m'));
-  const indiceFrase = escolherFrase(parametroM);
+  let idioma = (window.IDIOMA && window.IDIOMA.detectar(params)) || 'pt';
+  if (!IDIOMAS[idioma] || !MENSAGENS[idioma]) idioma = 'pt';
+  const indiceFrase = escolherFrase(Number(params.get('m')));
+
+  function textos() { return IDIOMAS[idioma]; }
+  function frases() { return MENSAGENS[idioma]; }
 
   function limparNome(valor) {
     if (typeof valor !== 'string') return '';
@@ -61,7 +69,7 @@
 
   function escolherFrase(m) {
     // 1) link do gerador com mensagem definida (?m=2) — vale sempre e fica guardada
-    if (Number.isInteger(m) && m >= 1 && m <= MENSAGENS.length) {
+    if (Number.isInteger(m) && m >= 1 && m <= TOTAL_FRASES) {
       gravarStorage(CHAVE_FRASE, m - 1);
       return m - 1;
     }
@@ -69,38 +77,28 @@
     const bruto = lerStorage(CHAVE_FRASE);
     if (bruto !== null && bruto !== '') {
       const salvo = Number(bruto);
-      if (Number.isInteger(salvo) && salvo >= 0 && salvo < MENSAGENS.length) return salvo;
+      if (Number.isInteger(salvo) && salvo >= 0 && salvo < TOTAL_FRASES) return salvo;
     }
     // 3) primeira visita: sorteia uma vez e guarda
-    const sorteado = sorteioInteiro(MENSAGENS.length);
+    const sorteado = sorteioInteiro(TOTAL_FRASES);
     gravarStorage(CHAVE_FRASE, sorteado);
     return sorteado;
-  }
-
-  // ---------- personalização pelo nome ----------
-  if (nome) {
-    document.title = nome + ', Feliz Ano Novo! 🎁';
-    paraNome.textContent = 'Para ' + nome + ' ✨';
-    paraNome.hidden = false;
-    tituloFesta.textContent = nome + ', Feliz Ano Novo!';
-    tituloFesta.classList.add('feliz--com-nome');
-  } else {
-    tituloFesta.textContent = 'Feliz Ano Novo!';
   }
 
   // ---------- textos de compartilhar / copiar ----------
   function textoCompartilhar() {
     // link limpo de propósito: quem receber abre a própria página, sem nome de ninguém
-    return '✨ Toquei o biscoito da sorte e saiu isto:\n' +
-      '"' + MENSAGENS[indiceFrase] + '"\n\n' +
-      'Agora é a sua vez — abra seu presente de Ano Novo 👇\n' +
+    const t = textos();
+    return t.parte1 + '\n' +
+      '"' + frases()[indiceFrase] + '"\n\n' +
+      t.parte2 + '\n' +
       LINK_PUBLICO + '\n\n' +
-      'E depois repassa pra alguém que você ama 💛\n' +
+      t.parte3 + '\n' +
       '— Jeferson Maeda';
   }
 
   function textoCopiar() {
-    return '"' + MENSAGENS[indiceFrase] + '"\n\n' + ASSINATURA;
+    return '"' + frases()[indiceFrase] + '"\n\n' + textos().assinatura;
   }
 
   function copiarTexto(texto) {
@@ -150,16 +148,83 @@
     }
     estrelas.appendChild(frag);
   }
-  criarEstrelas();
+
+  // ---------- idioma: aplica os textos e o estado atual ----------
+  let abrindo = false;
+  let quebrado = false;
+  let timerCopiar = null;
+
+  function atualizarCabecalho() {
+    const t = textos();
+    document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : 'en';
+    document.title = nome ? nome + ', ' + t.abaComNome : t.aba;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', t.descricao);
+    const ogTitulo = document.querySelector('meta[property="og:title"]');
+    if (ogTitulo) ogTitulo.setAttribute('content', t.ogTitulo);
+    const ogDescricao = document.querySelector('meta[property="og:description"]');
+    if (ogDescricao) ogDescricao.setAttribute('content', t.ogDescricao);
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute('content', idioma === 'pt' ? 'pt_BR' : 'en_US');
+  }
+
+  function aplicarIdioma() {
+    const t = textos();
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const chave = el.getAttribute('data-i18n');
+      if (Object.prototype.hasOwnProperty.call(t, chave)) el.textContent = t[chave];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      const chave = el.getAttribute('data-i18n-aria');
+      if (Object.prototype.hasOwnProperty.call(t, chave)) el.setAttribute('aria-label', t[chave]);
+    });
+
+    atualizarCabecalho();
+
+    // saudação do presente e do "Feliz Ano Novo!"
+    paraNome.textContent = nome ? t.para + ' ' + nome + ' ✨' : '';
+    paraNome.hidden = !nome;
+    tituloFesta.textContent = nome ? nome + ', ' + t.feliz : t.feliz;
+    tituloFesta.classList.toggle('feliz--com-nome', !!nome);
+
+    // dicas que dependem do passo atual
+    if (!abrindo) dicaPresente.textContent = t.toqueAbrir;
+    if (!quebrado) dicaBiscoito.textContent = t.toqueBiscoito;
+
+    // papelzinho e botões
+    fraseEl.textContent = frases()[indiceFrase];
+    btnCompartilhar.href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartilhar());
+    const rotuloCopiar = btnCopiar.querySelector('.btn__texto');
+    if (rotuloCopiar) rotuloCopiar.textContent = t.copiar;
+    btnCopiar.classList.remove('copiado');
+    window.clearTimeout(timerCopiar);
+
+    // bandeirinhas
+    Array.prototype.forEach.call(botoesIdioma, function (botao) {
+      botao.setAttribute('aria-pressed', botao.getAttribute('data-idioma') === idioma ? 'true' : 'false');
+    });
+
+    document.documentElement.classList.remove('i18n-pendente');
+  }
+
+  Array.prototype.forEach.call(botoesIdioma, function (botao) {
+    botao.addEventListener('click', function () {
+      const escolhido = botao.getAttribute('data-idioma');
+      if (!escolhido || escolhido === idioma || !IDIOMAS[escolhido] || !MENSAGENS[escolhido]) return;
+      idioma = escolhido;
+      if (window.IDIOMA) window.IDIOMA.salvar(idioma);
+      aplicarIdioma();
+    });
+  });
 
   // ---------- passo 1: presente ----------
-  let abrindo = false;
   btnPresente.addEventListener('click', function () {
     if (abrindo) return;
     abrindo = true;
     btnPresente.classList.add('abrindo');
     btnPresente.disabled = true;
-    dicaPresente.textContent = 'Abrindo…';
+    dicaPresente.textContent = textos().abrindo;
 
     const r = btnPresente.getBoundingClientRect();
     if (window.FX) window.FX.explodirEm(r.left + r.width / 2, r.top + r.height / 2);
@@ -180,7 +245,6 @@
     window.requestAnimationFrame(function () { biscoitoArea.classList.add('ativo'); });
   }
 
-  let quebrado = false;
   btnBiscoito.addEventListener('click', function () {
     if (quebrado) return;
     quebrado = true;
@@ -200,7 +264,7 @@
 
   // ---------- passo 3: mensagem da sorte ----------
   function mostrarResultado() {
-    fraseEl.textContent = MENSAGENS[indiceFrase];
+    fraseEl.textContent = frases()[indiceFrase];
     btnCompartilhar.href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartilhar());
     resultado.hidden = false;
     if (window.FX) window.FX.festa(2200);
@@ -210,18 +274,22 @@
     if (window.FX) window.FX.festa(2600);
   });
 
-  let timerCopiar = null;
   btnCopiar.addEventListener('click', function () {
     copiarTexto(textoCopiar()).then(function (ok) {
       const rotulo = btnCopiar.querySelector('.btn__texto');
       if (!rotulo) return;
-      rotulo.textContent = ok ? 'Copiado! ✓' : 'Não deu — tente de novo';
+      const t = textos();
+      rotulo.textContent = ok ? t.copiado : t.copiarErro;
       btnCopiar.classList.toggle('copiado', ok);
       window.clearTimeout(timerCopiar);
       timerCopiar = window.setTimeout(function () {
-        rotulo.textContent = 'Copiar frase';
+        rotulo.textContent = textos().copiar;
         btnCopiar.classList.remove('copiado');
       }, 2000);
     });
   });
+
+  // ---------- início ----------
+  criarEstrelas();
+  aplicarIdioma();
 })();
